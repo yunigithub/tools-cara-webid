@@ -176,7 +176,7 @@ main { max-width: 920px; margin: 0 auto; padding: 16px 12px 32px; }
 .btn-primary:hover { background: var(--brand-dark); }
 .btn-small { padding: 7px 13px; font-size: 13.5px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.tool-btn.active, .sm-preset.active, .ratio-btn.active, .bg-swatch.active {
+.tool-btn.active, .sm-preset.active, .ratio-btn.active, .bg-swatch.active, #pgTile2x2.active {
   background: var(--brand); border-color: var(--brand); color: #fff;
 }
 .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -600,12 +600,10 @@ input[type="color"] { padding: 2px; width: 52px; height: 36px; border: 1px solid
 
     <section class="card tool-panel" id="panel-pattern" hidden>
       <h3>Generator Pola</h3>
-      <p class="hint">Tidak perlu gambar. Pilih pola, geser slider, lalu download hasilnya sebagai SVG, JPG, atau EPS. Semua digambar di browser kamu.</p>
+      <p class="hint">Tidak perlu gambar. Pilih dari 50 pola, geser slider, lalu download hasilnya sebagai SVG, JPG, atau EPS. Pola bisa diulang dijamin seamless, ornamen motif tengah. Semua digambar di browser kamu.</p>
       <label>Pola
         <select id="pgPattern">
-          <option value="guilloche">Roset Guilloche</option>
-          <option value="spirograph">Spirograph</option>
-          <option value="voronoi">Sel Voronoi</option>
+          <optgroup label="Bisa diulang (seamless)">
           <option value="dots">Grid Titik</option>
           <option value="truchet">Ubin Truchet</option>
           <option value="tessellation">Ubin Heksagonal</option>
@@ -615,16 +613,53 @@ input[type="color"] { padding: 2px; width: 52px; height: 36px; border: 1px solid
           <option value="stippling">Stippling</option>
           <option value="hatching">Arsir</option>
           <option value="penrose">Ubin Bintang Penrose</option>
-          <option value="fractaltree">Pohon Fraktal</option>
           <option value="fieldlines">Garis Medan</option>
-          <option value="sunburst">Sunburst</option>
-          <option value="concentric">Lingkaran Konsentris</option>
           <option value="checker">Papan Catur</option>
           <option value="zigzag">Zigzag</option>
-          <option value="spiral">Spiral</option>
           <option value="contour">Garis Kontur</option>
+          <option value="voronoi">Sel Voronoi</option>
+          <option value="halftonelines">Halftone Lines</option>
+          <option value="halftonediamonds">Halftone Diamonds</option>
+          <option value="halftonecrosses">Halftone Crosses</option>
+          <option value="halftonerings">Halftone Rings</option>
+          <option value="halftonewaves">Halftone Waves</option>
+          <option value="trites">Triangle Tessellation</option>
+          <option value="diamondgrid">Diamond Grid</option>
+          <option value="plusgrid">Plus Grid</option>
+          <option value="circlepacking">Circle Packing</option>
+          <option value="arcs">Arcs</option>
+          <option value="scallops">Scallops</option>
+          <option value="basketweave">Basket Weave</option>
+          <option value="herringbone">Herringbone</option>
+          <option value="diagstripes">Diagonal Stripes</option>
+          <option value="vertbars">Vertical Bars</option>
+          <option value="concsquares">Concentric Squares</option>
+          <option value="gridwaves">Grid Waves</option>
+          <option value="maze">Maze</option>
+          <option value="brickwall">Brick Wall</option>
+          <option value="polkadots">Polka Dots</option>
+          <option value="starfield">Star Field</option>
+          <option value="waveinterference">Wave Interference</option>
+          <option value="floweroflife">Flower of Life</option>
+          <option value="islamicstar">Islamic Star</option>
+          <option value="greekkey">Greek Key</option>
+          <option value="quatrefoil">Quatrefoil</option>
+          <option value="chevronbands">Chevron Bands</option>
+          <option value="squigglelines">Squiggle Lines</option>
+          </optgroup>
+          <optgroup label="Ornamen">
+          <option value="guilloche">Roset Guilloche</option>
+          <option value="spirograph">Spirograph</option>
+          <option value="sunburst">Sunburst</option>
+          <option value="concentric">Lingkaran Konsentris</option>
+          <option value="spiral">Spiral</option>
+          <option value="radiallines">Radial Lines</option>
+          <option value="opart">Op Art Circles</option>
+          <option value="petalradial">Petal Radial</option>
+          </optgroup>
         </select>
       </label>
+      <p class="hint" id="pgTileLabel"></p>
       <div id="pgGroup-guilloche">
         <label>Jumlah garis <span id="pgLinesVal">18</span>
           <input type="range" id="pgLines" min="4" max="40" value="18">
@@ -758,15 +793,154 @@ input[type="color"] { padding: 2px; width: 52px; height: 36px; border: 1px solid
           <input type="range" id="pgPenIter" min="1" max="3" value="2">
         </label>
       </div>
-      <div id="pgGroup-fractaltree" hidden>
-        <label>Kedalaman <span id="pgTreeDepthVal">5</span>
-          <input type="range" id="pgTreeDepth" min="2" max="8" value="5">
+      <div id="pgGroup-halftonelines" hidden>
+        <label>Tebal maks (px) <span id="pgHtlMaxVal">14</span>
+          <input type="range" id="pgHtlMax" min="2" max="30" value="14">
         </label>
-        <label>Sudut cabang (derajat) <span id="pgTreeAngleVal">25</span>
-          <input type="range" id="pgTreeAngle" min="10" max="60" value="25">
+        <label>Tebal min (px) <span id="pgHtlMinVal">2</span>
+          <input type="range" id="pgHtlMin" min="1" max="10" value="2">
         </label>
-        <label>Penyusutan (%) <span id="pgTreeShrinkVal">70</span>
-          <input type="range" id="pgTreeShrink" min="50" max="80" step="5" value="70">
+        <label>Jumlah garis <span id="pgHtlLinesVal">14</span>
+          <input type="range" id="pgHtlLines" min="6" max="30" value="14">
+        </label>
+        <label>Arah gradien (derajat) <span id="pgHtlAngleVal">45</span>
+          <input type="range" id="pgHtlAngle" min="0" max="360" step="45" value="45">
+        </label>
+      </div>
+      <div id="pgGroup-halftonediamonds" hidden>
+        <label>Ukuran maks (px) <span id="pgHtdMaxVal">16</span>
+          <input type="range" id="pgHtdMax" min="4" max="30" value="16">
+        </label>
+        <label>Ukuran min (px) <span id="pgHtdMinVal">3</span>
+          <input type="range" id="pgHtdMin" min="1" max="10" value="3">
+        </label>
+        <label>Jarak (px) <span id="pgHtdSpacingVal">40</span>
+          <input type="range" id="pgHtdSpacing" min="20" max="80" value="40">
+        </label>
+        <label>Arah gradien (derajat) <span id="pgHtdAngleVal">45</span>
+          <input type="range" id="pgHtdAngle" min="0" max="360" step="45" value="45">
+        </label>
+      </div>
+      <div id="pgGroup-halftonecrosses" hidden>
+        <label>Ukuran maks (px) <span id="pgHtcMaxVal">16</span>
+          <input type="range" id="pgHtcMax" min="4" max="30" value="16">
+        </label>
+        <label>Ukuran min (px) <span id="pgHtcMinVal">3</span>
+          <input type="range" id="pgHtcMin" min="1" max="10" value="3">
+        </label>
+        <label>Jarak (px) <span id="pgHtcSpacingVal">40</span>
+          <input type="range" id="pgHtcSpacing" min="20" max="80" value="40">
+        </label>
+        <label>Arah gradien (derajat) <span id="pgHtcAngleVal">45</span>
+          <input type="range" id="pgHtcAngle" min="0" max="360" step="45" value="45">
+        </label>
+      </div>
+      <div id="pgGroup-halftonerings" hidden>
+        <label>Radius maks (px) <span id="pgHtrMaxVal">15</span>
+          <input type="range" id="pgHtrMax" min="4" max="30" value="15">
+        </label>
+        <label>Radius min (px) <span id="pgHtrMinVal">2</span>
+          <input type="range" id="pgHtrMin" min="1" max="10" value="2">
+        </label>
+        <label>Jarak (px) <span id="pgHtrSpacingVal">40</span>
+          <input type="range" id="pgHtrSpacing" min="20" max="80" value="40">
+        </label>
+        <label>Arah gradien (derajat) <span id="pgHtrAngleVal">45</span>
+          <input type="range" id="pgHtrAngle" min="0" max="360" step="45" value="45">
+        </label>
+      </div>
+      <div id="pgGroup-halftonewaves" hidden>
+        <label>Titik maks (px) <span id="pgHtwMaxVal">14</span>
+          <input type="range" id="pgHtwMax" min="4" max="30" value="14">
+        </label>
+        <label>Titik min (px) <span id="pgHtwMinVal">2</span>
+          <input type="range" id="pgHtwMin" min="1" max="10" value="2">
+        </label>
+        <label>Jumlah baris <span id="pgHtwRowsVal">14</span>
+          <input type="range" id="pgHtwRows" min="6" max="30" value="14">
+        </label>
+        <label>Amplitudo (px) <span id="pgHtwAmpVal">12</span>
+          <input type="range" id="pgHtwAmp" min="0" max="40" value="12">
+        </label>
+        <label>Frekuensi <span id="pgHtwFreqVal">3</span>
+          <input type="range" id="pgHtwFreq" min="1" max="8" value="3">
+        </label>
+      </div>
+      <div id="pgGroup-trites" hidden>
+        <label>Ukuran (px) <span id="pgTriSizeVal">60</span>
+          <input type="range" id="pgTriSize" min="30" max="120" value="60">
+        </label>
+        <label>Celah (%) <span id="pgTriGapVal">10</span>
+          <input type="range" id="pgTriGap" min="0" max="40" step="5" value="10">
+        </label>
+      </div>
+      <div id="pgGroup-diamondgrid" hidden>
+        <label>Ukuran (px) <span id="pgDgSizeVal">60</span>
+          <input type="range" id="pgDgSize" min="30" max="120" value="60">
+        </label>
+        <label>Celah (%) <span id="pgDgGapVal">10</span>
+          <input type="range" id="pgDgGap" min="0" max="40" step="5" value="10">
+        </label>
+        <label>Rasio lebar/tinggi <span id="pgDgRatioVal">1</span>
+          <input type="range" id="pgDgRatio" min="0.5" max="2" step="0.1" value="1">
+        </label>
+      </div>
+      <div id="pgGroup-plusgrid" hidden>
+        <label>Ukuran (px) <span id="pgPlgSizeVal">60</span>
+          <input type="range" id="pgPlgSize" min="30" max="120" value="60">
+        </label>
+        <label>Celah (%) <span id="pgPlgGapVal">15</span>
+          <input type="range" id="pgPlgGap" min="0" max="40" step="5" value="15">
+        </label>
+        <label>Tebal lengan <span id="pgPlgThickVal">0.4</span>
+          <input type="range" id="pgPlgThick" min="0.2" max="0.8" step="0.05" value="0.4">
+        </label>
+      </div>
+      <div id="pgGroup-circlepacking" hidden>
+        <label>Jarak min (px) <span id="pgCpMinVal">60</span>
+          <input type="range" id="pgCpMin" min="30" max="120" value="60">
+        </label>
+        <label>Ukuran maks (px) <span id="pgCpMaxVal">28</span>
+          <input type="range" id="pgCpMax" min="10" max="50" value="28">
+        </label>
+        <div class="row wrap gap">
+          <label>Seed <input type="number" class="pg-seed" id="pgCpSeed" min="0" value="1"></label>
+          <button type="button" class="btn btn-small pg-seed-btn" data-target="pgCpSeed">Seed Acak</button>
+        </div>
+      </div>
+      <div id="pgGroup-arcs" hidden>
+        <label>Radius (px) <span id="pgArcRVal">90</span>
+          <input type="range" id="pgArcR" min="40" max="160" value="90">
+        </label>
+        <label>Busur bersarang <span id="pgArcNestVal">3</span>
+          <input type="range" id="pgArcNest" min="1" max="5" value="3">
+        </label>
+        <label>Jarak antar baris (px) <span id="pgArcGapVal">20</span>
+          <input type="range" id="pgArcGap" min="0" max="60" value="20">
+        </label>
+      </div>
+      <div id="pgGroup-scallops" hidden>
+        <label>Radius (px) <span id="pgScRVal">50</span>
+          <input type="range" id="pgScR" min="20" max="100" value="50">
+        </label>
+        <label>Tinggi baris (%) <span id="pgScRowVal">70</span>
+          <input type="range" id="pgScRow" min="40" max="100" step="5" value="70">
+        </label>
+      </div>
+      <div id="pgGroup-basketweave" hidden>
+        <label>Ukuran sel (px) <span id="pgBwSizeVal">100</span>
+          <input type="range" id="pgBwSize" min="50" max="200" value="100">
+        </label>
+        <label>Celah (px) <span id="pgBwGapVal">6</span>
+          <input type="range" id="pgBwGap" min="0" max="20" value="6">
+        </label>
+      </div>
+      <div id="pgGroup-herringbone" hidden>
+        <label>Lebar pita (px) <span id="pgHbWidthVal">30</span>
+          <input type="range" id="pgHbWidth" min="10" max="60" value="30">
+        </label>
+        <label>Amplitudo zigzag (px) <span id="pgHbAmpVal">60</span>
+          <input type="range" id="pgHbAmp" min="20" max="120" value="60">
         </label>
       </div>
       <div id="pgGroup-fieldlines" hidden>
@@ -840,6 +1014,178 @@ input[type="color"] { padding: 2px; width: 52px; height: 36px; border: 1px solid
           <button type="button" class="btn btn-small pg-seed-btn" data-target="pgCtSeed">Seed Acak</button>
         </div>
       </div>
+      <div id="pgGroup-diagstripes" hidden>
+        <label>Lebar pita (px) <span id="pgDsWidthVal">40</span>
+          <input type="range" id="pgDsWidth" min="10" max="120" value="40">
+        </label>
+        <label>Jarak (px) <span id="pgDsGapVal">40</span>
+          <input type="range" id="pgDsGap" min="10" max="120" value="40">
+        </label>
+        <label>Sudut (derajat) <span id="pgDsAngleVal">45</span>
+          <input type="range" id="pgDsAngle" min="0" max="180" value="45">
+        </label>
+      </div>
+      <div id="pgGroup-vertbars" hidden>
+        <label>Lebar batang (px) <span id="pgVbWidthVal">40</span>
+          <input type="range" id="pgVbWidth" min="10" max="120" value="40">
+        </label>
+        <label>Jarak (px) <span id="pgVbGapVal">40</span>
+          <input type="range" id="pgVbGap" min="10" max="120" value="40">
+        </label>
+      </div>
+      <div id="pgGroup-concsquares" hidden>
+        <label>Jumlah <span id="pgCsCountVal">12</span>
+          <input type="range" id="pgCsCount" min="4" max="30" value="12">
+        </label>
+        <label>Jarak (px) <span id="pgCsGapVal">40</span>
+          <input type="range" id="pgCsGap" min="15" max="80" value="40">
+        </label>
+      </div>
+      <div id="pgGroup-gridwaves" hidden>
+        <label>Jumlah garis <span id="pgGwLinesVal">10</span>
+          <input type="range" id="pgGwLines" min="4" max="20" value="10">
+        </label>
+        <label>Amplitudo (px) <span id="pgGwAmpVal">20</span>
+          <input type="range" id="pgGwAmp" min="0" max="50" value="20">
+        </label>
+        <label>Frekuensi <span id="pgGwFreqVal">2</span>
+          <input type="range" id="pgGwFreq" min="1" max="6" value="2">
+        </label>
+      </div>
+      <div id="pgGroup-maze" hidden>
+        <label>Jumlah sel <span id="pgMzCellsVal">10</span>
+          <input type="range" id="pgMzCells" min="5" max="20" value="10">
+        </label>
+        <div class="row wrap gap">
+          <label>Seed <input type="number" class="pg-seed" id="pgMzSeed" min="0" value="1"></label>
+          <button type="button" class="btn btn-small pg-seed-btn" data-target="pgMzSeed">Seed Acak</button>
+        </div>
+      </div>
+      <div id="pgGroup-brickwall" hidden>
+        <label>Lebar bata (px) <span id="pgBrWVal">100</span>
+          <input type="range" id="pgBrW" min="50" max="200" value="100">
+        </label>
+        <label>Tinggi bata (px) <span id="pgBrHVal">50</span>
+          <input type="range" id="pgBrH" min="25" max="100" value="50">
+        </label>
+        <label>Celah (px) <span id="pgBrGapVal">6</span>
+          <input type="range" id="pgBrGap" min="0" max="20" value="6">
+        </label>
+      </div>
+      <div id="pgGroup-polkadots" hidden>
+        <label>Jumlah titik <span id="pgPdCountVal">120</span>
+          <input type="range" id="pgPdCount" min="20" max="400" step="10" value="120">
+        </label>
+        <label>Ukuran maks (px) <span id="pgPdMaxVal">18</span>
+          <input type="range" id="pgPdMax" min="5" max="40" value="18">
+        </label>
+        <div class="row wrap gap">
+          <label>Seed <input type="number" class="pg-seed" id="pgPdSeed" min="0" value="1"></label>
+          <button type="button" class="btn btn-small pg-seed-btn" data-target="pgPdSeed">Seed Acak</button>
+        </div>
+      </div>
+      <div id="pgGroup-starfield" hidden>
+        <label>Jumlah bintang <span id="pgSfCountVal">80</span>
+          <input type="range" id="pgSfCount" min="10" max="300" step="5" value="80">
+        </label>
+        <label>Ukuran maks (px) <span id="pgSfMaxVal">16</span>
+          <input type="range" id="pgSfMax" min="5" max="40" value="16">
+        </label>
+        <div class="row wrap gap">
+          <label>Seed <input type="number" class="pg-seed" id="pgSfSeed" min="0" value="1"></label>
+          <button type="button" class="btn btn-small pg-seed-btn" data-target="pgSfSeed">Seed Acak</button>
+        </div>
+      </div>
+      <div id="pgGroup-radiallines" hidden>
+        <label>Jumlah sinar <span id="pgRlCountVal">36</span>
+          <input type="range" id="pgRlCount" min="8" max="120" value="36">
+        </label>
+        <label>Radius dalam (px) <span id="pgRlInnerVal">60</span>
+          <input type="range" id="pgRlInner" min="0" max="300" step="10" value="60">
+        </label>
+      </div>
+      <div id="pgGroup-opart" hidden>
+        <label>Jumlah <span id="pgOaCountVal">14</span>
+          <input type="range" id="pgOaCount" min="4" max="30" value="14">
+        </label>
+        <label>Kurva jarak <span id="pgOaExpVal">1.5</span>
+          <input type="range" id="pgOaExp" min="0.5" max="3" step="0.1" value="1.5">
+        </label>
+      </div>
+      <div id="pgGroup-waveinterference" hidden>
+        <label>Jarak cincin (px) <span id="pgWiStepVal">30</span>
+          <input type="range" id="pgWiStep" min="15" max="60" value="30">
+        </label>
+        <label>Jarak antar sumber (px) <span id="pgWiDistVal">300</span>
+          <input type="range" id="pgWiDist" min="100" max="600" step="10" value="300">
+        </label>
+      </div>
+      <div id="pgGroup-petalradial" hidden>
+        <label>Jumlah kelopak <span id="pgPrCountVal">12</span>
+          <input type="range" id="pgPrCount" min="4" max="24" value="12">
+        </label>
+        <label>Panjang (px) <span id="pgPrLenVal">380</span>
+          <input type="range" id="pgPrLen" min="100" max="480" step="10" value="380">
+        </label>
+        <label>Lebar (px) <span id="pgPrWidVal">90</span>
+          <input type="range" id="pgPrWid" min="20" max="200" step="5" value="90">
+        </label>
+      </div>
+      <div id="pgGroup-floweroflife" hidden>
+        <label>Radius (px) <span id="pgFoRVal">80</span>
+          <input type="range" id="pgFoR" min="30" max="150" value="80">
+        </label>
+        <label>Faktor radius <span id="pgFoFactorVal">1</span>
+          <input type="range" id="pgFoFactor" min="0.7" max="1.3" step="0.05" value="1">
+        </label>
+      </div>
+      <div id="pgGroup-islamicstar" hidden>
+        <label>Ukuran (px) <span id="pgIsSizeVal">80</span>
+          <input type="range" id="pgIsSize" min="40" max="160" value="80">
+        </label>
+        <label>Jarak antar bintang <span id="pgIsGapVal">1</span>
+          <input type="range" id="pgIsGap" min="0.8" max="1.5" step="0.05" value="1">
+        </label>
+      </div>
+      <div id="pgGroup-greekkey" hidden>
+        <label>Ukuran unit (px) <span id="pgGkSizeVal">100</span>
+          <input type="range" id="pgGkSize" min="50" max="200" value="100">
+        </label>
+        <label>Jarak antar unit (px) <span id="pgGkPadVal">10</span>
+          <input type="range" id="pgGkPad" min="0" max="40" value="10">
+        </label>
+      </div>
+      <div id="pgGroup-quatrefoil" hidden>
+        <label>Ukuran (px) <span id="pgQfSizeVal">80</span>
+          <input type="range" id="pgQfSize" min="40" max="160" value="80">
+        </label>
+        <label>Jarak (px) <span id="pgQfGapVal">20</span>
+          <input type="range" id="pgQfGap" min="0" max="80" value="20">
+        </label>
+      </div>
+      <div id="pgGroup-chevronbands" hidden>
+        <label>Jumlah pita <span id="pgCbRowsVal">8</span>
+          <input type="range" id="pgCbRows" min="3" max="20" value="8">
+        </label>
+        <label>Amplitudo (px) <span id="pgCbAmpVal">30</span>
+          <input type="range" id="pgCbAmp" min="10" max="80" value="30">
+        </label>
+        <label>Gelombang <span id="pgCbWavesVal">6</span>
+          <input type="range" id="pgCbWaves" min="2" max="16" value="6">
+        </label>
+      </div>
+      <div id="pgGroup-squigglelines" hidden>
+        <label>Jumlah <span id="pgSqCountVal">40</span>
+          <input type="range" id="pgSqCount" min="5" max="120" value="40">
+        </label>
+        <label>Panjang (px) <span id="pgSqLenVal">120</span>
+          <input type="range" id="pgSqLen" min="40" max="300" step="10" value="120">
+        </label>
+        <div class="row wrap gap">
+          <label>Seed <input type="number" class="pg-seed" id="pgSqSeed" min="0" value="1"></label>
+          <button type="button" class="btn btn-small pg-seed-btn" data-target="pgSqSeed">Seed Acak</button>
+        </div>
+      </div>
       <div class="row wrap gap">
         <label>Warna garis <input type="color" id="pgColor" value="#000000"></label>
         <label>Warna latar <input type="color" id="pgBg" value="#ffffff"></label>
@@ -859,6 +1205,7 @@ input[type="color"] { padding: 2px; width: 52px; height: 36px; border: 1px solid
         <button type="button" class="btn btn-primary" id="pgDownloadSvg">Download SVG</button>
         <button type="button" class="btn" id="pgDownloadJpg">Download JPG</button>
         <button type="button" class="btn" id="pgDownloadEps">Download EPS</button>
+        <button type="button" class="btn" id="pgTile2x2" aria-pressed="false">Pratinjau 2x2</button>
       </div>
       <p class="hint" id="pgStatus"></p>
     </section>
@@ -2804,6 +3151,22 @@ function pgVoronoiCells(p) {
     }
     if (ok) pts.push([x, y]);
   }
+  const pgVoronoiExpanded = (points) => {
+    const ex = points.slice();
+    const m = minD * 1.5;
+    for (const q of points) {
+      const lx = q[0] < m, rx = q[0] > 1000 - m, ty = q[1] < m, by = q[1] > 1000 - m;
+      if (lx) ex.push([q[0] + 1000, q[1]]);
+      if (rx) ex.push([q[0] - 1000, q[1]]);
+      if (ty) ex.push([q[0], q[1] + 1000]);
+      if (by) ex.push([q[0], q[1] - 1000]);
+      if (lx && ty) ex.push([q[0] + 1000, q[1] + 1000]);
+      if (lx && by) ex.push([q[0] + 1000, q[1] - 1000]);
+      if (rx && ty) ex.push([q[0] - 1000, q[1] + 1000]);
+      if (rx && by) ex.push([q[0] - 1000, q[1] - 1000]);
+    }
+    return ex;
+  };
   const cellOf = (i, points) => {
     let poly = [[0, 0], [1000, 0], [1000, 1000], [0, 1000]];
     for (let j = 0; j < points.length; j++) {
@@ -2814,9 +3177,10 @@ function pgVoronoiCells(p) {
     return poly;
   };
   for (let it = 0; it < p.relax; it++) {
+    const ex = pgVoronoiExpanded(pts);
     const next = [];
     for (let i = 0; i < pts.length; i++) {
-      const poly = cellOf(i, pts);
+      const poly = cellOf(i, ex);
       if (poly.length >= 3) {
         let ax = 0, ay = 0, ar = 0;
         for (let k = 0; k < poly.length; k++) {
@@ -2831,9 +3195,10 @@ function pgVoronoiCells(p) {
     }
     pts = next;
   }
+  const ex = pgVoronoiExpanded(pts);
   const cells = [];
   for (let i = 0; i < pts.length; i++) {
-    const poly = cellOf(i, pts);
+    const poly = cellOf(i, ex);
     if (poly.length >= 3) cells.push(poly);
   }
   return cells;
@@ -2861,22 +3226,22 @@ function pgStarPoints(cx, cy, rOut, rIn, rot) {
   return pts;
 }
 function pgDots(p) {
-  const sp = Math.max(10, p.dotSpacing), r = Math.max(1, p.dotSize);
+  const sp = pgSnapDiv(Math.max(10, p.dotSpacing)), r = Math.max(1, p.dotSize);
   let out = '';
   for (let y = sp / 2; y < 1000; y += sp) {
     for (let x = sp / 2; x < 1000; x += sp) {
-      out += '<circle cx="' + pgFmt(x) + '" cy="' + pgFmt(y) + '" r="' + pgFmt(r) + '" fill="' + p.color + '"/>';
+      out += pgWrapCircle(x, y, r, p.color, null, 0);
     }
   }
   return out;
 }
 function pgTruchet(p) {
-  const s = Math.max(20, p.truchetSize), r = s / 2, rr = pgFmt(r);
-  const rand = pgMulberry32(p.truchetSeed * 1000 + 13);
+  const s0 = Math.max(20, p.truchetSize), n = Math.max(1, Math.round(1000 / s0)), s = 1000 / n, r = s / 2, rr = pgFmt(r);
   let out = '';
-  for (let y = 0; y < 1000; y += s) {
-    for (let x = 0; x < 1000; x += s) {
-      const v = Math.floor(rand() * 4);
+  for (let cy = 0; cy < n; cy++) {
+    for (let cx = 0; cx < n; cx++) {
+      const v = Math.floor(pgHash2(cx, cy, p.truchetSeed) * 4);
+      const x = cx * s, y = cy * s;
       const mx = pgFmt(x + r), my = pgFmt(y + r);
       const x2 = pgFmt(x + s), y2 = pgFmt(y + s);
       const xs = pgFmt(x), ys = pgFmt(y);
@@ -2894,26 +3259,30 @@ function pgTruchet(p) {
   return out;
 }
 function pgTessellation(p) {
-  const s = Math.max(15, p.hexSize), w = Math.max(0.5, p.thickness || 2);
-  const dx = Math.sqrt(3) * s, dy = 1.5 * s;
-  let out = '';
+  const s0 = Math.max(15, p.hexSize), w = Math.max(0.5, p.thickness || 2);
+  const n = Math.max(1, Math.round(1000 / (Math.sqrt(3) * s0)));
+  const dx = 1000 / n;
+  const m = Math.max(1, Math.round(1000 / (3 * s0)));
+  const dy = 1000 / (2 * m);
+  const sx = dx / Math.sqrt(3), sy = dy / 1.5;
+  let out = pgClipStart();
   let row = 0;
-  for (let cy = 0; cy < 1000 + s; cy += dy, row++) {
+  for (let cy = -sy; cy < 1000 + sy; cy += dy, row++) {
     const off = row % 2 === 0 ? 0 : dx / 2;
-    for (let cx = -s; cx < 1000 + s; cx += dx) {
+    for (let cx = -sx; cx < 1000 + sx; cx += dx) {
       const pts = [];
       for (let k = 0; k < 6; k++) {
         const a = (60 * k - 90) * Math.PI / 180;
-        pts.push(pgFmt(cx + off + s * Math.cos(a)) + ',' + pgFmt(cy + s * Math.sin(a)));
+        pts.push([cx + off + sx * Math.cos(a), cy + sy * Math.sin(a)]);
       }
-      out += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + w + '"/>';
+      out += '<polygon points="' + pts.map((q) => pgFmt(q[0]) + ',' + pgFmt(q[1])).join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + w + '"/>';
     }
   }
-  return out;
+  return out + pgClipEnd();
 }
 function pgWaves(p) {
   const n = Math.max(1, Math.round(p.waveLines));
-  let out = '';
+  let out = pgClipStart();
   for (let i = 0; i < n; i++) {
     const y0 = (i + 0.5) * 1000 / n;
     let d = '';
@@ -2921,14 +3290,14 @@ function pgWaves(p) {
       const y = y0 + p.waveAmp * Math.sin(p.waveFreq * Math.PI * 2 * x / 1000);
       d += (x === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
     }
-    out += pgPath(d, p);
+    out += pgWrapPathD(d, p);
   }
-  return out;
+  return out + pgClipEnd();
 }
 function pgWavyRings(p) {
   const cx = 500, cy = 500, maxR = 460;
   const n = Math.max(1, Math.round(p.wrRings));
-  let out = '';
+  let out = pgClipStart();
   for (let i = 0; i < n; i++) {
     const rb = maxR * (i + 1) / n;
     let d = '';
@@ -2937,18 +3306,16 @@ function pgWavyRings(p) {
       const r = rb + p.wrAmp * Math.sin(p.wrLobes * th);
       d += (s === 0 ? 'M' : 'L') + pgFmt(cx + r * Math.cos(th)) + ' ' + pgFmt(cy + r * Math.sin(th));
     }
-    out += pgPath(d + 'Z', p);
+    out += pgWrapPathD(d + 'Z', p);
   }
-  return out;
+  return out + pgClipEnd();
 }
 function pgHalftone(p) {
-  const sp = 40, a = p.htAngle * Math.PI / 180;
-  const ux = Math.cos(a), uy = Math.sin(a);
+  const sp = 40;
   let out = '';
   for (let y = sp / 2; y < 1000; y += sp) {
     for (let x = sp / 2; x < 1000; x += sp) {
-      let g = ((x - 500) * ux + (y - 500) * uy) / 1000 + 0.5;
-      g = Math.max(0, Math.min(1, g));
+      const g = pgTileGrad(x, y, p.htAngle);
       const r = p.htMin + (p.htMax - p.htMin) * g;
       out += '<circle cx="' + pgFmt(x) + '" cy="' + pgFmt(y) + '" r="' + pgFmt(r) + '" fill="' + p.color + '"/>';
     }
@@ -2964,66 +3331,246 @@ function pgStippling(p) {
     const d = Math.hypot(x - 500, y - 500) / 700;
     if (rand() > Math.pow(Math.max(0, 1 - d), 1.2)) continue;
     const r = p.stipSize * (0.7 + 0.6 * rand());
-    out += '<circle cx="' + pgFmt(x) + '" cy="' + pgFmt(y) + '" r="' + pgFmt(r) + '" fill="' + p.color + '"/>';
+    out += pgWrapCircle(x, y, r, p.color, null, 0);
     made++;
   }
   return out;
 }
 function pgHatching(p) {
+  const snap = pgSnapLineFamily(p.hatchAngle, p.hatchGap);
   const mk = (deg) => {
     const a = deg * Math.PI / 180;
     const dx = Math.cos(a), dy = Math.sin(a);
     const nx = -dy, ny = dx;
     let s = '';
-    for (let off = -707; off <= 707; off += Math.max(4, p.hatchGap)) {
+    for (let off = -707; off <= 707; off += Math.max(4, snap.gap)) {
       const cx = 500 + nx * off, cy = 500 + ny * off;
       s += '<line x1="' + pgFmt(cx - dx * 800) + '" y1="' + pgFmt(cy - dy * 800) + '" x2="' + pgFmt(cx + dx * 800) + '" y2="' + pgFmt(cy + dy * 800) + '" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
     }
     return s;
   };
   let out = '<defs><clipPath id="pgClipHatch"><rect x="0" y="0" width="1000" height="1000"/></clipPath></defs>';
-  out += '<g clip-path="url(#pgClipHatch)">' + mk(p.hatchAngle);
-  if (p.hatchCross) out += mk(p.hatchAngle + 90);
+  out += '<g clip-path="url(#pgClipHatch)">' + mk(snap.angle);
+  if (p.hatchCross) out += mk(snap.angle + 90);
   return out + '</g>';
 }
 function pgPenrose(p) {
-  const R = Math.max(10, p.penSize), rIn = R * 0.382;
-  const dx = R * 1.9, dy = R * 1.65;
-  let out = '';
+  const R0 = Math.max(10, p.penSize), rIn = R0 * 0.382;
+  const n = Math.max(1, Math.round(1000 / (R0 * 1.9)));
+  const dx = 1000 / n;
+  const m = Math.max(1, Math.round(1000 / (2 * R0 * 1.65)));
+  const dy = 1000 / (2 * m);
+  const sx = dx / (R0 * 1.9), sy = dy / (R0 * 1.65);
+  let out = pgClipStart();
   let row = 0;
-  for (let cy = R; cy < 1000 + R; cy += dy, row++) {
+  for (let cy = -dy; cy < 1000 + dy; cy += dy, row++) {
     const off = row % 2 === 0 ? 0 : dx / 2;
-    for (let cx = R; cx < 1000 + R; cx += dx) {
+    for (let cx = -dx; cx < 1000 + dx; cx += dx) {
       for (let layer = 0; layer < Math.max(1, Math.round(p.penIter)); layer++) {
         const sc = 1 - layer * 0.32;
         if (sc <= 0.2) break;
-        const pts = pgStarPoints(cx + off, cy, R * sc, rIn * sc, row % 2 === 0 ? 0 : Math.PI / 5);
-        out += '<polygon points="' + pts.map((pt) => pgFmt(pt[0]) + ',' + pgFmt(pt[1])).join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
+        const pts = pgStarPoints(0, 0, R0 * sc, rIn * sc, row % 2 === 0 ? 0 : Math.PI / 5).map((q) => [cx + off + q[0] * sx, cy + q[1] * sy]);
+        out += '<polygon points="' + pts.map((q) => pgFmt(q[0]) + ',' + pgFmt(q[1])).join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
       }
+    }
+  }
+  return out + pgClipEnd();
+}
+/* ---------- helper seamless (tile 1000x1000) ---------- */
+function pgHash2(x, y, s) {
+  let h = (Math.floor(x) * 374761393 + Math.floor(y) * 668265263 + Math.floor(s || 0) * 974634211) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return (((h ^ (h >>> 16)) >>> 0) / 4294967296);
+}
+function pgSnapDiv(s) {
+  const n = Math.max(1, Math.round(1000 / Math.max(1, s)));
+  return 1000 / n;
+}
+function pgWrapOffsets(x0, y0, x1, y1) {
+  const o = [[0, 0]];
+  const lx = x0 < 0, rx = x1 > 1000, ty = y0 < 0, by = y1 > 1000;
+  if (lx) o.push([1000, 0]);
+  if (rx) o.push([-1000, 0]);
+  if (ty) o.push([0, 1000]);
+  if (by) o.push([0, -1000]);
+  if (lx && ty) o.push([1000, 1000]);
+  if (lx && by) o.push([1000, -1000]);
+  if (rx && ty) o.push([-1000, 1000]);
+  if (rx && by) o.push([-1000, -1000]);
+  return o;
+}
+function pgPathTokens(d) {
+  return d.match(/[MLCQAZ]|-?\d*\.?\d+/g) || [];
+}
+function pgPathBBox(d) {
+  const t = pgPathTokens(d);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, i = 0, cmd = '';
+  const take = (n) => {
+    const pts = [];
+    for (let k = 0; k < n && i + 1 < t.length; k++) {
+      const x = parseFloat(t[i]), y = parseFloat(t[i + 1]);
+      if (isNaN(x) || isNaN(y)) break;
+      pts.push([x, y]); i += 2;
+    }
+    return pts;
+  };
+  const eat = (pts) => {
+    for (const q of pts) {
+      if (q[0] < x0) x0 = q[0];
+      if (q[0] > x1) x1 = q[0];
+      if (q[1] < y0) y0 = q[1];
+      if (q[1] > y1) y1 = q[1];
+    }
+  };
+  while (i < t.length) {
+    const tk = t[i];
+    if (/[MLCQAZ]/.test(tk)) {
+      cmd = tk; i++;
+      if (cmd === 'Z') continue;
+      if (cmd === 'A') {
+        if (i + 6 < t.length) {
+          eat([[parseFloat(t[i + 5]), parseFloat(t[i + 6])]]);
+          i += 7;
+        } else i = t.length;
+        continue;
+      }
+      const per = cmd === 'C' ? 3 : (cmd === 'Q' ? 2 : 1);
+      eat(take(per));
+      if (cmd === 'M') cmd = 'L';
+    } else {
+      if (cmd === 'A') {
+        if (i + 6 < t.length) {
+          eat([[parseFloat(t[i + 5]), parseFloat(t[i + 6])]]);
+          i += 7;
+        } else i = t.length;
+      } else if (cmd === 'C') eat(take(3));
+      else if (cmd === 'Q') eat(take(2));
+      else if (cmd === 'L' || cmd === 'M') eat(take(1));
+      else i++;
+    }
+  }
+  if (!isFinite(x0)) return null;
+  return [x0, y0, x1, y1];
+}
+function pgShiftPath(d, dx, dy) {
+  const t = pgPathTokens(d);
+  let out = '', i = 0, cmd = '';
+  const fmtPair = () => {
+    const x = parseFloat(t[i]), y = parseFloat(t[i + 1]);
+    i += 2;
+    return pgFmt(x + dx) + ' ' + pgFmt(y + dy);
+  };
+  while (i < t.length) {
+    const tk = t[i];
+    if (/[MLCQAZ]/.test(tk)) {
+      cmd = tk; out += (out ? ' ' : '') + tk; i++;
+      if (cmd === 'Z') continue;
+      if (cmd === 'A') {
+        if (i + 6 < t.length) {
+          out += ' ' + t[i] + ' ' + t[i + 1] + ' ' + t[i + 2] + ' ' + t[i + 3] + ' ' + t[i + 4];
+          i += 5;
+          out += ' ' + fmtPair();
+        } else i = t.length;
+        continue;
+      }
+      const per = cmd === 'C' ? 3 : (cmd === 'Q' ? 2 : 1);
+      const parts = [];
+      for (let k = 0; k < per && i + 1 < t.length; k++) parts.push(fmtPair());
+      out += ' ' + parts.join(' ');
+      if (cmd === 'M') cmd = 'L';
+    } else {
+      if (cmd === 'A') {
+        if (i + 6 < t.length) {
+          out += ' ' + t[i] + ' ' + t[i + 1] + ' ' + t[i + 2] + ' ' + t[i + 3] + ' ' + t[i + 4];
+          i += 5;
+          out += ' ' + fmtPair();
+        } else i = t.length;
+      } else if (cmd === 'C' || cmd === 'Q') {
+        const per = cmd === 'C' ? 3 : 2;
+        const parts = [];
+        for (let k = 0; k < per && i + 1 < t.length; k++) parts.push(fmtPair());
+        out += ' ' + parts.join(' ');
+      } else if (cmd === 'L' || cmd === 'M') {
+        out += ' ' + fmtPair();
+      } else i++;
     }
   }
   return out;
 }
-function pgFractalTree(p) {
-  const depth = Math.max(1, Math.round(p.treeDepth));
-  const ang = p.treeAngle * Math.PI / 180;
-  const shrink = p.treeShrink / 100;
-  let d = '';
-  const branch = (x, y, a, len, dep) => {
-    const x2 = x + len * Math.sin(a), y2 = y - len * Math.cos(a);
-    d += 'M' + pgFmt(x) + ' ' + pgFmt(y) + 'L' + pgFmt(x2) + ' ' + pgFmt(y2);
-    if (dep <= 0) return;
-    branch(x2, y2, a - ang, len * shrink, dep - 1);
-    branch(x2, y2, a + ang, len * shrink, dep - 1);
-  };
-  branch(500, 980, 0, 230, depth);
-  return pgPath(d, p);
+function pgWrapPathD(d, p, sw) {
+  const bb = pgPathBBox(d);
+  let out = pgPath(d, p, sw);
+  if (!bb) return out;
+  const offs = pgWrapOffsets(bb[0], bb[1], bb[2], bb[3]);
+  for (let k = 1; k < offs.length; k++) out += pgPath(pgShiftPath(d, offs[k][0], offs[k][1]), p, sw);
+  return out;
+}
+function pgWrapCircle(x, y, r, fill, stroke, sw) {
+  const offs = pgWrapOffsets(x - r, y - r, x + r, y + r);
+  let out = '';
+  for (const o of offs) {
+    out += '<circle cx="' + pgFmt(x + o[0]) + '" cy="' + pgFmt(y + o[1]) + '" r="' + pgFmt(r) + '" fill="' + (fill || 'none') + '"';
+    if (stroke) out += ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"';
+    out += '/>';
+  }
+  return out;
+}
+function pgWrapRect(x, y, w, h, fill) {
+  const offs = pgWrapOffsets(x, y, x + w, y + h);
+  let out = '';
+  for (const o of offs) {
+    out += '<rect x="' + pgFmt(x + o[0]) + '" y="' + pgFmt(y + o[1]) + '" width="' + pgFmt(w) + '" height="' + pgFmt(h) + '" fill="' + (fill || 'none') + '"/>';
+  }
+  return out;
+}
+function pgWrapPoly(pts, fill, stroke, sw) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const q of pts) {
+    if (q[0] < x0) x0 = q[0];
+    if (q[0] > x1) x1 = q[0];
+    if (q[1] < y0) y0 = q[1];
+    if (q[1] > y1) y1 = q[1];
+  }
+  const offs = pgWrapOffsets(x0, y0, x1, y1);
+  let out = '';
+  for (const o of offs) {
+    out += '<polygon points="' + pts.map((q) => pgFmt(q[0] + o[0]) + ',' + pgFmt(q[1] + o[1])).join(' ') + '" fill="' + (fill || 'none') + '"';
+    if (stroke) out += ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"';
+    out += '/>';
+  }
+  return out;
+}
+function pgClipStart() {
+  return '<defs><clipPath id="pgClip"><rect x="0" y="0" width="1000" height="1000"/></clipPath></defs><g clip-path="url(#pgClip)">';
+}
+function pgClipEnd() { return '</g>'; }
+function pgSnapLineFamily(angleDeg, gap) {
+  let a = ((angleDeg % 180) + 180) % 180;
+  const g0 = Math.max(4, gap);
+  const s = Math.abs(Math.sin(a * Math.PI / 180)), c = Math.abs(Math.cos(a * Math.PI / 180));
+  if (s < 0.05 || c < 0.05) {
+    const axis = s < 0.05 ? 0 : 90;
+    const n = Math.max(1, Math.round(1000 / g0));
+    return { angle: axis, gap: 1000 / n };
+  }
+  const m = Math.max(1, Math.round(1000 * s / g0));
+  const n = Math.max(1, Math.round(1000 * c / g0));
+  let a2 = Math.atan2(m, n) * 180 / Math.PI;
+  if (a > 90) a2 = 180 - a2;
+  const g = 1000 * Math.sin(a2 * Math.PI / 180) / m;
+  return { angle: a2, gap: g };
+}
+function pgTileGrad(x, y, angleDeg) {
+  const k = ((Math.round(angleDeg / 45) % 8) + 8) % 8;
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const d = dirs[k];
+  return 0.5 + 0.5 * Math.sin(Math.PI * 2 * (d[0] * x + d[1] * y) / 1000);
 }
 function pgFieldLines(p) {
   const rand = pgMulberry32(p.flSeed * 1000 + 47);
   const n = Math.max(1, Math.round(p.flLines));
   const f = p.flFlow / 50;
-  let out = '';
+  let out = pgClipStart();
   for (let i = 0; i < n; i++) {
     let x = rand() * 1000, y = rand() * 1000;
     let d = 'M' + pgFmt(x) + ' ' + pgFmt(y);
@@ -3033,9 +3580,9 @@ function pgFieldLines(p) {
       if (x < 0 || x > 1000 || y < 0 || y > 1000) break;
       d += 'L' + pgFmt(x) + ' ' + pgFmt(y);
     }
-    out += pgPath(d, p);
+    out += pgWrapPathD(d, p);
   }
-  return out;
+  return out + pgClipEnd();
 }
 function pgSunburst(p) {
   const n = Math.max(2, Math.round(p.sbRays));
@@ -3081,7 +3628,7 @@ function pgChecker(p) {
 }
 function pgZigzag(p) {
   const n = Math.max(1, Math.round(p.zzRows));
-  let out = '';
+  let out = pgClipStart();
   for (let i = 0; i < n; i++) {
     const y0 = (i + 0.5) * 1000 / n;
     let d = '';
@@ -3091,9 +3638,9 @@ function pgZigzag(p) {
       const y = y0 + p.zzAmp * tri;
       d += (x === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
     }
-    out += pgPath(d, p);
+    out += pgWrapPathD(d, p);
   }
-  return out;
+  return out + pgClipEnd();
 }
 function pgSpiral(p) {
   const turns = Math.max(0.5, p.spTurns);
@@ -3117,7 +3664,7 @@ function pgContour(p) {
     });
   }
   const n = Math.max(1, Math.round(p.ctRings));
-  let out = '';
+  let out = pgClipStart();
   for (const hill of hills) {
     for (let j = 1; j <= n; j++) {
       const rb = j * 420 / n;
@@ -3129,26 +3676,563 @@ function pgContour(p) {
         const x = hill.x + r * Math.cos(th), y = hill.y + r * Math.sin(th);
         d += (s === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
       }
-      out += pgPath(d + 'Z', p);
+      out += pgWrapPathD(d + 'Z', p);
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgWrapPathF(d, p, fill) {
+  const bb = pgPathBBox(d);
+  const mk = (dd) => '<path d="' + dd + '" fill="' + (fill || p.color) + '"/>';
+  let out = mk(d);
+  if (!bb) return out;
+  const offs = pgWrapOffsets(bb[0], bb[1], bb[2], bb[3]);
+  for (let k = 1; k < offs.length; k++) out += mk(pgShiftPath(d, offs[k][0], offs[k][1]));
+  return out;
+}
+function pgHalftoneLines(p) {
+  const n = Math.max(2, Math.round(p.htlLines));
+  let out = pgClipStart();
+  for (let i = 0; i < n; i++) {
+    const y0 = (i + 0.5) * 1000 / n;
+    let top = '', bot = '';
+    for (let x = 0; x <= 1000; x += 25) {
+      const g = pgTileGrad(x, y0, p.htlAngle);
+      const t = p.htlMin + (p.htlMax - p.htlMin) * g;
+      top += (x === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y0 - t / 2);
+      bot = 'L' + pgFmt(x) + ' ' + pgFmt(y0 + t / 2) + bot;
+    }
+    out += pgWrapPathF(top + bot + 'Z', p, p.color);
+  }
+  return out + pgClipEnd();
+}
+function pgHalftoneDiamonds(p) {
+  const sp = pgSnapDiv(Math.max(16, p.htdSpacing));
+  let out = '';
+  for (let y = sp / 2; y < 1000; y += sp) {
+    for (let x = sp / 2; x < 1000; x += sp) {
+      const g = pgTileGrad(x, y, p.htdAngle);
+      const s = (p.htdMin + (p.htdMax - p.htdMin) * g) / 2;
+      out += pgWrapPoly([[x, y - s], [x + s, y], [x, y + s], [x - s, y]], p.color, null, 0);
     }
   }
   return out;
 }
+function pgHalftoneCrosses(p) {
+  const sp = pgSnapDiv(Math.max(16, p.htcSpacing));
+  let out = '';
+  for (let y = sp / 2; y < 1000; y += sp) {
+    for (let x = sp / 2; x < 1000; x += sp) {
+      const g = pgTileGrad(x, y, p.htcAngle);
+      const a = (p.htcMin + (p.htcMax - p.htcMin) * g) / 2;
+      const t = a * 0.4;
+      out += pgWrapPoly([[x - t, y - a], [x + t, y - a], [x + t, y - t], [x + a, y - t], [x + a, y + t], [x + t, y + t], [x + t, y + a], [x - t, y + a], [x - t, y + t], [x - a, y + t], [x - a, y - t], [x - t, y - t]], p.color, null, 0);
+    }
+  }
+  return out;
+}
+function pgHalftoneRings(p) {
+  const sp = pgSnapDiv(Math.max(16, p.htrSpacing));
+  let out = '';
+  for (let y = sp / 2; y < 1000; y += sp) {
+    for (let x = sp / 2; x < 1000; x += sp) {
+      const g = pgTileGrad(x, y, p.htrAngle);
+      const r = p.htrMin + (p.htrMax - p.htrMin) * g;
+      out += pgWrapCircle(x, y, r, 'none', p.color, p.thickness || 2);
+    }
+  }
+  return out;
+}
+function pgHalftoneWaves(p) {
+  const n = Math.max(2, Math.round(p.htwRows));
+  const sp = 40;
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const y0 = (i + 0.5) * 1000 / n;
+    for (let x = sp / 2; x < 1000; x += sp) {
+      const y = y0 + p.htwAmp * Math.sin(p.htwFreq * Math.PI * 2 * x / 1000);
+      const g = pgTileGrad(x, y, 45);
+      const r = p.htwMin + (p.htwMax - p.htwMin) * g;
+      out += pgWrapCircle(x, y, r, p.color, null, 0);
+    }
+  }
+  return out;
+}
+function pgTriTes(p) {
+  const R0 = Math.max(10, p.triSize), gap = 1 - Math.max(0, Math.min(0.4, p.triGap / 100));
+  const n = Math.max(1, Math.round(1000 / (R0 * Math.sqrt(3))));
+  const dx = 1000 / n;
+  const m = Math.max(1, Math.round(1000 / (3 * R0)));
+  const dy = 1000 / (2 * m);
+  const sx = dx / (R0 * Math.sqrt(3)), sy = dy / (1.5 * R0);
+  let out = pgClipStart();
+  let row = 0;
+  for (let cy = -dy; cy < 1000 + dy; cy += dy, row++) {
+    const off = row % 2 === 0 ? 0 : dx / 2;
+    for (let cx = -dx; cx < 1000 + dx; cx += dx) {
+      const up = (row % 2 === 0);
+      const pts = [];
+      for (let k = 0; k < 3; k++) {
+        const a = (up ? -90 : 90) + k * 120;
+        const rad = a * Math.PI / 180;
+        const px = cx + off + R0 * Math.cos(rad) * sx, py = cy + R0 * Math.sin(rad) * sy;
+        pts.push([cx + off + (px - (cx + off)) * gap, cy + (py - cy) * gap]);
+      }
+      out += '<polygon points="' + pts.map((q) => pgFmt(q[0]) + ',' + pgFmt(q[1])).join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgDiamondGrid(p) {
+  const s0 = Math.max(15, p.dgSize), ratio = Math.max(0.5, p.dgRatio);
+  const n = Math.max(1, Math.round(1000 / s0));
+  const dx = 1000 / n;
+  const m = Math.max(1, Math.round(1000 / (s0 / ratio)));
+  const dy = 1000 / m;
+  const hx = dx / 2, hy = dy / 2, gap = 1 - Math.max(0, Math.min(0.4, p.dgGap / 100));
+  let out = pgClipStart();
+  for (let cy = -hy; cy < 1000 + hy; cy += dy) {
+    for (let cx = -hx; cx < 1000 + hx; cx += dx) {
+      out += '<polygon points="' + pgFmt(cx) + ',' + pgFmt(cy - hy * gap) + ' ' + pgFmt(cx + hx * gap) + ',' + pgFmt(cy) + ' ' + pgFmt(cx) + ',' + pgFmt(cy + hy * gap) + ' ' + pgFmt(cx - hx * gap) + ',' + pgFmt(cy) + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgPlusGrid(p) {
+  const s = pgSnapDiv(Math.max(20, p.plgSize)), gap = 1 - Math.max(0, Math.min(0.4, p.plgGap / 100));
+  const a = s / 2 * gap, t = a * Math.max(0.2, Math.min(0.8, p.plgThick));
+  let out = '';
+  for (let y = s / 2; y < 1000; y += s) {
+    for (let x = s / 2; x < 1000; x += s) {
+      out += pgWrapPoly([[x - t, y - a], [x + t, y - a], [x + t, y - t], [x + a, y - t], [x + a, y + t], [x + t, y + t], [x + t, y + a], [x - t, y + a], [x - t, y + t], [x - a, y + t], [x - a, y - t], [x - t, y - t]], p.color, null, 0);
+    }
+  }
+  return out;
+}
+function pgCirclePacking(p) {
+  const rand = pgMulberry32(p.cpSeed * 1000 + 109);
+  const minD = Math.max(20, p.cpMin);
+  const rMax = Math.max(5, Math.min(p.cpMax, minD / 2 - 2));
+  let out = '', pts = [], guard = 0;
+  while (pts.length < 300 && guard++ < 20000) {
+    const x = rand() * 1000, y = rand() * 1000;
+    let ok = true;
+    for (const q of pts) {
+      const dx = q[0] - x, dy = q[1] - y;
+      if (dx * dx + dy * dy < minD * minD) { ok = false; break; }
+    }
+    if (!ok) continue;
+    const r = rMax * (0.4 + 0.6 * rand());
+    pts.push([x, y]);
+    out += pgWrapCircle(x, y, r, 'none', p.color, p.thickness || 2);
+  }
+  return out;
+}
+function pgArcs(p) {
+  const nest = Math.max(1, Math.round(p.arcNest));
+  const sp = pgSnapDiv(Math.max(40, p.arcR * 2));
+  const R = sp / 2;
+  const rowH0 = R + Math.max(0, p.arcGap);
+  const rn = Math.max(1, Math.round(1000 / rowH0));
+  const rowH = 1000 / rn;
+  let out = pgClipStart();
+  for (let y0 = rowH; y0 <= 1000 + R; y0 += rowH) {
+    for (let cx = sp / 2; cx < 1000 + R; cx += sp) {
+      for (let i = 0; i < nest; i++) {
+        const r = R * (i + 1) / nest;
+        const d = 'M' + pgFmt(cx - r) + ' ' + pgFmt(y0) + ' A' + pgFmt(r) + ' ' + pgFmt(r) + ' 0 0 1 ' + pgFmt(cx + r) + ' ' + pgFmt(y0);
+        out += pgWrapPathD(d, p);
+      }
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgScallops(p) {
+  const sp = pgSnapDiv(Math.max(20, p.scR * 2));
+  const R = sp / 2;
+  const rowH0 = 2 * R * Math.max(0.4, Math.min(1, p.scRow / 100));
+  const rn = Math.max(1, Math.round(1000 / rowH0));
+  const rowH = 1000 / rn;
+  let out = pgClipStart();
+  let row = 0;
+  for (let y0 = 0; y0 < 1000 + rowH; y0 += rowH, row++) {
+    const off = row % 2 === 0 ? 0 : R;
+    for (let cx = -R + off; cx < 1000 + R; cx += sp) {
+      const d = 'M' + pgFmt(cx - R) + ' ' + pgFmt(y0) + ' A' + pgFmt(R) + ' ' + pgFmt(R) + ' 0 0 0 ' + pgFmt(cx + R) + ' ' + pgFmt(y0) + 'Z';
+      out += pgWrapPathF(d, p, p.color);
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgBasketWeave(p) {
+  const s = pgSnapDiv(Math.max(40, p.bwSize)), gap = Math.max(0, p.bwGap);
+  let out = '';
+  for (let r = 0; r < Math.round(1000 / s); r++) {
+    for (let c = 0; c < Math.round(1000 / s); c++) {
+      const x = c * s, y = r * s;
+      if ((r + c) % 2 === 0) {
+        out += pgWrapRect(x + gap / 2, y + s / 4 + gap / 2, s - gap, s / 2 - gap, p.color);
+      } else {
+        out += pgWrapRect(x + s / 4 + gap / 2, y + gap / 2, s / 2 - gap, s - gap, p.color);
+      }
+    }
+  }
+  return out;
+}
+function pgHerringbone(p) {
+  const w = Math.max(4, p.hbWidth);
+  const k = Math.max(1, Math.round(1000 / (2 * Math.max(10, p.hbAmp))));
+  const A = 1000 / (2 * k);
+  const cw0 = A + w;
+  const n = Math.max(1, Math.ceil(1000 / (2 * cw0)));
+  const cw = 1000 / (2 * n);
+  let out = pgClipStart();
+  for (let col = -1; col <= 2 * n; col++) {
+    const x0 = col * cw;
+    const mirror = ((col % 2) + 2) % 2 === 1;
+    let d = '';
+    const steps = Math.round(1000 / A);
+    for (let i = 0; i <= steps; i++) {
+      const y = i * A;
+      const x = x0 + (mirror ? (i % 2 === 0 ? A : 0) : (i % 2 === 0 ? 0 : A));
+      d += (i === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
+    }
+    out += pgPath(d, p, w);
+  }
+  return out + pgClipEnd();
+}
+function pgDiagStripes(p) {
+  const snap = pgSnapLineFamily(p.dsAngle, p.dsGap);
+  const a = snap.angle * Math.PI / 180;
+  const dx = Math.cos(a), dy = Math.sin(a);
+  const nx = -dy, ny = dx;
+  const bw = Math.max(4, p.dsWidth);
+  const hl = 1500, hw = bw / 2;
+  let out = pgClipStart();
+  for (let o = -2000; o <= 2000; o += snap.gap) {
+    const cx = 500 + nx * o, cy = 500 + ny * o;
+    const pts = [
+      [cx - hl * dx - hw * nx, cy - hl * dy - hw * ny],
+      [cx + hl * dx - hw * nx, cy + hl * dy - hw * ny],
+      [cx + hl * dx + hw * nx, cy + hl * dy + hw * ny],
+      [cx - hl * dx + hw * nx, cy - hl * dy + hw * ny],
+    ];
+    out += '<polygon points="' + pts.map((q) => pgFmt(q[0]) + ',' + pgFmt(q[1])).join(' ') + '" fill="' + p.color + '"/>';
+  }
+  return out + pgClipEnd();
+}
+function pgVertBars(p) {
+  const w0 = Math.max(5, p.vbWidth), g0 = Math.max(5, p.vbGap);
+  const n = Math.max(1, Math.round(1000 / (w0 + g0)));
+  const period = 1000 / n, bw = period * w0 / (w0 + g0);
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    out += '<rect x="' + pgFmt(i * period) + '" y="0" width="' + pgFmt(bw) + '" height="1000" fill="' + p.color + '"/>';
+  }
+  return out;
+}
+function pgConcSquares(p) {
+  const n = Math.max(1, Math.round(p.csCount));
+  let out = '';
+  for (let i = 1; i <= n; i++) {
+    const h = i * Math.max(5, p.csGap);
+    out += pgWrapPoly([[500 - h, 500 - h], [500 + h, 500 - h], [500 + h, 500 + h], [500 - h, 500 + h]], 'none', p.color, p.thickness || 2);
+  }
+  return out;
+}
+function pgGridWaves(p) {
+  const n = Math.max(2, Math.round(p.gwLines));
+  const sp = 1000 / n;
+  let out = pgClipStart();
+  for (let i = 0; i <= n; i++) {
+    const c = i * sp;
+    let dv = '';
+    for (let y = 0; y <= 1000; y += 20) {
+      const x = c + p.gwAmp * Math.sin(p.gwFreq * Math.PI * 2 * y / 1000);
+      dv += (y === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
+    }
+    out += pgWrapPathD(dv, p);
+    let dh = '';
+    for (let x = 0; x <= 1000; x += 20) {
+      const y = c + p.gwAmp * Math.sin(p.gwFreq * Math.PI * 2 * x / 1000);
+      dh += (x === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y);
+    }
+    out += pgWrapPathD(dh, p);
+  }
+  return out + pgClipEnd();
+}
+function pgMaze(p) {
+  const n = Math.max(3, Math.round(p.mzCells));
+  const cs = 1000 / n;
+  const rand = pgMulberry32(p.mzSeed * 1000 + 101);
+  const right = [], bottom = [], visited = [];
+  for (let r = 0; r < n; r++) {
+    right.push(new Array(n).fill(true));
+    bottom.push(new Array(n).fill(true));
+    visited.push(new Array(n).fill(false));
+  }
+  const stack = [[0, 0]];
+  visited[0][0] = true;
+  while (stack.length) {
+    const cur = stack[stack.length - 1];
+    const r = cur[0], c = cur[1];
+    const nb = [];
+    if (r > 0 && !visited[r - 1][c]) nb.push([r - 1, c, 'top']);
+    if (r < n - 1 && !visited[r + 1][c]) nb.push([r + 1, c, 'bottom']);
+    if (c > 0 && !visited[r][c - 1]) nb.push([r, c - 1, 'left']);
+    if (c < n - 1 && !visited[r][c + 1]) nb.push([r, c + 1, 'right']);
+    if (!nb.length) { stack.pop(); continue; }
+    const pick = nb[Math.floor(rand() * nb.length)];
+    const nr = pick[0], nc = pick[1], dir = pick[2];
+    if (dir === 'top') bottom[r - 1][c] = false;
+    if (dir === 'bottom') bottom[r][c] = false;
+    if (dir === 'left') right[r][c - 1] = false;
+    if (dir === 'right') right[r][c] = false;
+    visited[nr][nc] = true;
+    stack.push([nr, nc]);
+  }
+  const w = p.thickness || 2;
+  const line = (x1, y1, x2, y2) => '<line x1="' + pgFmt(x1) + '" y1="' + pgFmt(y1) + '" x2="' + pgFmt(x2) + '" y2="' + pgFmt(y2) + '" stroke="' + p.color + '" stroke-width="' + w + '"/>';
+  let out = line(0, 0, 1000, 0) + line(1000, 0, 1000, 1000) + line(1000, 1000, 0, 1000) + line(0, 1000, 0, 0);
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (right[r][c] && c < n - 1) out += line((c + 1) * cs, r * cs, (c + 1) * cs, (r + 1) * cs);
+      if (bottom[r][c] && r < n - 1) out += line(c * cs, (r + 1) * cs, (c + 1) * cs, (r + 1) * cs);
+    }
+  }
+  return out;
+}
+function pgBrickWall(p) {
+  const cols = Math.max(2, Math.round(1000 / Math.max(25, p.brW)));
+  const rows = Math.max(2, Math.round(1000 / Math.max(15, p.brH)));
+  const colW = 1000 / cols, rowH = 1000 / rows, gap = Math.max(0, p.brGap);
+  let out = '';
+  for (let r = 0; r < rows; r++) {
+    const off = r % 2 === 0 ? 0 : colW / 2;
+    for (let c = -1; c <= cols; c++) {
+      out += pgWrapRect(c * colW + off + gap / 2, r * rowH + gap / 2, colW - gap, rowH - gap, p.color);
+    }
+  }
+  return out;
+}
+function pgPolkaDots(p) {
+  const rand = pgMulberry32(p.pdSeed * 1000 + 113);
+  const n = Math.max(5, Math.round(p.pdCount));
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const x = rand() * 1000, y = rand() * 1000;
+    const r = Math.max(2, p.pdMax * (0.5 + 0.5 * rand()));
+    out += pgWrapCircle(x, y, r, p.color, null, 0);
+  }
+  return out;
+}
+function pgStarField(p) {
+  const rand = pgMulberry32(p.sfSeed * 1000 + 127);
+  const n = Math.max(5, Math.round(p.sfCount));
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const x = rand() * 1000, y = rand() * 1000;
+    const r = Math.max(3, p.sfMax * (0.4 + 0.6 * rand()));
+    const rot = rand() * Math.PI;
+    const pts = [];
+    for (let k = 0; k < 8; k++) {
+      const rr = k % 2 === 0 ? r : r * 0.35;
+      const a = rot + k * Math.PI / 4;
+      pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]);
+    }
+    out += pgWrapPoly(pts, p.color, null, 0);
+  }
+  return out;
+}
+function pgRadialLines(p) {
+  const n = Math.max(2, Math.round(p.rlCount));
+  const inner = Math.max(0, p.rlInner);
+  let out = pgClipStart();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    const d = 'M' + pgFmt(500 + inner * Math.cos(a)) + ' ' + pgFmt(500 + inner * Math.sin(a)) + 'L' + pgFmt(500 + 720 * Math.cos(a)) + ' ' + pgFmt(500 + 720 * Math.sin(a));
+    out += pgPath(d, p);
+  }
+  return out + pgClipEnd();
+}
+function pgOpArt(p) {
+  const n = Math.max(2, Math.round(p.oaCount));
+  const exp = Math.max(0.5, p.oaExp);
+  let out = '';
+  for (let i = 1; i <= n; i++) {
+    const r = 480 * Math.pow(i / n, exp);
+    out += '<circle cx="500" cy="500" r="' + pgFmt(r) + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
+  }
+  return out;
+}
+function pgWaveInterference(p) {
+  const step = Math.max(8, p.wiStep);
+  const d = Math.max(50, p.wiDist);
+  const c1x = 500 - d / 2, c2x = 500 + d / 2;
+  let out = '';
+  for (let k = 1; k * step < 900; k++) {
+    const r = k * step;
+    out += pgWrapCircle(c1x, 500, r, 'none', p.color, p.thickness || 2);
+    out += pgWrapCircle(c2x, 500, r, 'none', p.color, p.thickness || 2);
+  }
+  return out;
+}
+function pgPetalRadial(p) {
+  const n = Math.max(2, Math.round(p.prCount));
+  const len = Math.max(20, p.prLen), wid = Math.max(10, p.prWid);
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    const cx = 500 + (len / 2) * Math.cos(a), cy = 500 + (len / 2) * Math.sin(a);
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const pts = [];
+    for (let k = 0; k < 24; k++) {
+      const t = k / 24 * Math.PI * 2;
+      const lx = Math.cos(t) * len / 2, ly = Math.sin(t) * wid / 2;
+      pts.push([cx + lx * ca - ly * sa, cy + lx * sa + ly * ca]);
+    }
+    out += pgWrapPoly(pts, p.color, null, 0);
+  }
+  return out;
+}
+function pgFlowerOfLife(p) {
+  const R0 = Math.max(15, p.foR);
+  const n = Math.max(1, Math.round(1000 / R0));
+  const dx = 1000 / n;
+  const m = Math.max(1, Math.round(1000 / (R0 * Math.sqrt(3))));
+  const dy = 1000 / (2 * m);
+  const f = Math.max(0.7, Math.min(1.3, p.foFactor));
+  const rx = dx * f, ry = 2 * dy / Math.sqrt(3) * f;
+  let out = pgClipStart();
+  let row = 0;
+  for (let cy = -dy; cy < 1000 + dy; cy += dy, row++) {
+    const off = row % 2 === 0 ? 0 : dx / 2;
+    for (let cx = -dx; cx < 1000 + dx; cx += dx) {
+      const pts = [];
+      for (let k = 0; k < 32; k++) {
+        const t = k / 32 * Math.PI * 2;
+        pts.push([cx + off + rx * Math.cos(t), cy + ry * Math.sin(t)]);
+      }
+      out += '<polygon points="' + pts.map((q) => pgFmt(q[0]) + ',' + pgFmt(q[1])).join(' ') + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>';
+    }
+  }
+  return out + pgClipEnd();
+}
+function pgIslamicStar(p) {
+  const s0 = Math.max(20, p.isSize * 2 * Math.max(0.8, p.isGap));
+  const n = Math.max(1, Math.round(1000 / s0));
+  const s = 1000 / n, R = s / (2 * Math.max(0.8, p.isGap));
+  const rIn = R * 0.62;
+  let out = '';
+  for (let y = s / 2; y < 1000; y += s) {
+    for (let x = s / 2; x < 1000; x += s) {
+      const pts = [];
+      for (let k = 0; k < 16; k++) {
+        const rr = k % 2 === 0 ? R : rIn;
+        const a = k * Math.PI / 8 - Math.PI / 2;
+        pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]);
+      }
+      out += pgWrapPoly(pts, 'none', p.color, p.thickness || 2);
+    }
+  }
+  return out;
+}
+function pgGreekKey(p) {
+  const u = pgSnapDiv(Math.max(40, p.gkSize));
+  const pad = Math.max(0, Math.min(u / 2 - 5, p.gkPad));
+  const m = pad, M = u - pad, d = (M - m) / 4;
+  let out = '';
+  for (let y = 0; y < 1000; y += u) {
+    for (let x = 0; x < 1000; x += u) {
+      const dd = 'M' + pgFmt(x + m) + ' ' + pgFmt(y + M) + 'L' + pgFmt(x + M) + ' ' + pgFmt(y + M) + 'L' + pgFmt(x + M) + ' ' + pgFmt(y + m) + 'L' + pgFmt(x + m + d) + ' ' + pgFmt(y + m) + 'L' + pgFmt(x + m + d) + ' ' + pgFmt(y + M - d) + 'L' + pgFmt(x + M - d) + ' ' + pgFmt(y + M - d) + 'L' + pgFmt(x + M - d) + ' ' + pgFmt(y + m + 2 * d) + 'L' + pgFmt(x + m + 2 * d) + ' ' + pgFmt(y + m + 2 * d);
+      out += pgPath(dd, p);
+    }
+  }
+  return out;
+}
+function pgQuatrefoil(p) {
+  const sp = pgSnapDiv(Math.max(30, p.qfSize + p.qfGap));
+  const r = (sp - Math.max(0, p.qfGap)) / 2;
+  let out = '';
+  for (let y = sp / 2; y < 1000; y += sp) {
+    for (let x = sp / 2; x < 1000; x += sp) {
+      const d = 'M' + pgFmt(x) + ' ' + pgFmt(y - r) + ' A' + pgFmt(r) + ' ' + pgFmt(r) + ' 0 0 0 ' + pgFmt(x + r) + ' ' + pgFmt(y) + ' A' + pgFmt(r) + ' ' + pgFmt(r) + ' 0 0 0 ' + pgFmt(x) + ' ' + pgFmt(y + r) + ' A' + pgFmt(r) + ' ' + pgFmt(r) + ' 0 0 0 ' + pgFmt(x - r) + ' ' + pgFmt(y) + ' A' + pgFmt(r) + ' ' + pgFmt(r) + ' 0 0 0 ' + pgFmt(x) + ' ' + pgFmt(y - r) + 'Z';
+      out += pgWrapPathD(d, p);
+    }
+  }
+  return out;
+}
+function pgChevronBands(p) {
+  const n = Math.max(1, Math.round(p.cbRows));
+  const bh = 1000 / n, th = bh * 0.55;
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const y0 = i * bh + (bh - th) / 2;
+    let top = '', bot = '';
+    for (let x = 0; x <= 1000; x += 20) {
+      const t = x / 1000 * p.cbWaves;
+      const tri = Math.abs(((t % 2) + 2) % 2 - 1) * 2 - 1;
+      const yy = p.cbAmp * tri;
+      top += (x === 0 ? 'M' : 'L') + pgFmt(x) + ' ' + pgFmt(y0 + yy);
+      bot = 'L' + pgFmt(x) + ' ' + pgFmt(y0 + th + yy) + bot;
+    }
+    out += pgWrapPathF(top + bot + 'Z', p, p.color);
+  }
+  return out;
+}
+function pgSquiggleLines(p) {
+  const rand = pgMulberry32(p.sqSeed * 1000 + 139);
+  const n = Math.max(1, Math.round(p.sqCount));
+  let out = pgClipStart();
+  for (let i = 0; i < n; i++) {
+    let x = rand() * 1000, y = rand() * 1000;
+    let a = rand() * Math.PI * 2;
+    const steps = 7, stepLen = Math.max(10, p.sqLen) / steps;
+    let d = 'M' + pgFmt(x) + ' ' + pgFmt(y);
+    for (let s = 0; s < steps; s++) {
+      a += (rand() - 0.5) * 1.6;
+      x += Math.cos(a) * stepLen; y += Math.sin(a) * stepLen;
+      d += 'L' + pgFmt(x) + ' ' + pgFmt(y);
+    }
+    out += pgWrapPathD(d, p);
+  }
+  return out + pgClipEnd();
+}
 const PG_NEW_BUILDERS = {
   dots: pgDots, truchet: pgTruchet, tessellation: pgTessellation, waves: pgWaves,
   wavyrings: pgWavyRings, halftone: pgHalftone, stippling: pgStippling, hatching: pgHatching,
-  penrose: pgPenrose, fractaltree: pgFractalTree, fieldlines: pgFieldLines, sunburst: pgSunburst,
+  penrose: pgPenrose, fieldlines: pgFieldLines, sunburst: pgSunburst,
   concentric: pgConcentric, checker: pgChecker, zigzag: pgZigzag, spiral: pgSpiral, contour: pgContour,
+  halftonelines: pgHalftoneLines, halftonediamonds: pgHalftoneDiamonds, halftonecrosses: pgHalftoneCrosses,
+  halftonerings: pgHalftoneRings, halftonewaves: pgHalftoneWaves, trites: pgTriTes, diamondgrid: pgDiamondGrid,
+  plusgrid: pgPlusGrid, circlepacking: pgCirclePacking, arcs: pgArcs, scallops: pgScallops,
+  basketweave: pgBasketWeave, herringbone: pgHerringbone, diagstripes: pgDiagStripes, vertbars: pgVertBars,
+  concsquares: pgConcSquares, gridwaves: pgGridWaves, maze: pgMaze, brickwall: pgBrickWall,
+  polkadots: pgPolkaDots, starfield: pgStarField, radiallines: pgRadialLines, opart: pgOpArt,
+  waveinterference: pgWaveInterference, petalradial: pgPetalRadial, floweroflife: pgFlowerOfLife,
+  islamicstar: pgIslamicStar, greekkey: pgGreekKey, quatrefoil: pgQuatrefoil, chevronbands: pgChevronBands,
+  squigglelines: pgSquiggleLines,
 };
 const PG_FILE_NAMES = {
   guilloche: 'guilloche-rosette', spirograph: 'spirograph-star', voronoi: 'voronoi-cells',
   dots: 'dot-grid', truchet: 'truchet-tiles', tessellation: 'hexagonal-tessellation', waves: 'line-waves',
   wavyrings: 'wavy-rings', halftone: 'halftone-dots', stippling: 'stippling-dots', hatching: 'hatching-lines',
-  penrose: 'penrose-star-tiling', fractaltree: 'fractal-tree', fieldlines: 'field-lines', sunburst: 'sunburst-rays',
+  penrose: 'penrose-star-tiling', fieldlines: 'field-lines', sunburst: 'sunburst-rays',
   concentric: 'concentric-circles', checker: 'checkerboard', zigzag: 'zigzag-chevron', spiral: 'archimedes-spiral',
   contour: 'contour-lines',
+  halftonelines: 'halftone-lines', halftonediamonds: 'halftone-diamonds', halftonecrosses: 'halftone-crosses',
+  halftonerings: 'halftone-rings', halftonewaves: 'halftone-waves', trites: 'triangle-tessellation',
+  diamondgrid: 'diamond-grid', plusgrid: 'plus-grid', circlepacking: 'circle-packing', arcs: 'rainbow-arcs',
+  scallops: 'scallops', basketweave: 'basket-weave', herringbone: 'herringbone', diagstripes: 'diagonal-stripes',
+  vertbars: 'vertical-bars', concsquares: 'concentric-squares', gridwaves: 'grid-waves', maze: 'maze',
+  brickwall: 'brick-wall', polkadots: 'polka-dots', starfield: 'star-field', radiallines: 'radial-lines',
+  opart: 'op-art-circles', waveinterference: 'wave-interference', petalradial: 'petal-radial',
+  floweroflife: 'flower-of-life', islamicstar: 'islamic-star', greekkey: 'greek-key', quatrefoil: 'quatrefoil',
+  chevronbands: 'chevron-bands', squigglelines: 'squiggle-lines',
 };
-const PG_STROKE_PATTERNS = ['guilloche', 'spirograph', 'voronoi', 'truchet', 'tessellation', 'waves', 'wavyrings', 'hatching', 'penrose', 'fractaltree', 'fieldlines', 'concentric', 'zigzag', 'spiral', 'contour'];
+const PG_STROKE_PATTERNS = ['guilloche', 'spirograph', 'voronoi', 'truchet', 'tessellation', 'waves', 'wavyrings', 'hatching', 'penrose', 'fieldlines', 'concentric', 'zigzag', 'spiral', 'contour', 'halftonerings', 'trites', 'diamondgrid', 'circlepacking', 'arcs', 'gridwaves', 'maze', 'concsquares', 'radiallines', 'opart', 'waveinterference', 'floweroflife', 'islamicstar', 'greekkey', 'quatrefoil', 'squigglelines'];
+const PG_ORNAMENT = ['guilloche', 'spirograph', 'sunburst', 'concentric', 'spiral', 'radiallines', 'opart', 'petalradial'];
+let pgTile2x2 = false;
 const PG_PALETTES = [
   { line: '#1A1A1A', bg: '#FFFFFF' },
   { line: '#1B3A5C', bg: '#F5EFE0' },
@@ -3404,9 +4488,91 @@ function pgReadParams() {
     hatchCross: pgChecked('pgHatchCross'),
     penSize: pgVal('pgPenSize', 60),
     penIter: pgVal('pgPenIter', 2),
-    treeDepth: pgVal('pgTreeDepth', 5),
-    treeAngle: pgVal('pgTreeAngle', 25),
-    treeShrink: pgVal('pgTreeShrink', 70),
+    htlMax: pgVal('pgHtlMax', 14),
+    htlMin: pgVal('pgHtlMin', 2),
+    htlLines: pgVal('pgHtlLines', 14),
+    htlAngle: pgVal('pgHtlAngle', 45),
+    htdMax: pgVal('pgHtdMax', 16),
+    htdMin: pgVal('pgHtdMin', 3),
+    htdSpacing: pgVal('pgHtdSpacing', 40),
+    htdAngle: pgVal('pgHtdAngle', 45),
+    htcMax: pgVal('pgHtcMax', 16),
+    htcMin: pgVal('pgHtcMin', 3),
+    htcSpacing: pgVal('pgHtcSpacing', 40),
+    htcAngle: pgVal('pgHtcAngle', 45),
+    htrMax: pgVal('pgHtrMax', 15),
+    htrMin: pgVal('pgHtrMin', 2),
+    htrSpacing: pgVal('pgHtrSpacing', 40),
+    htrAngle: pgVal('pgHtrAngle', 45),
+    htwMax: pgVal('pgHtwMax', 14),
+    htwMin: pgVal('pgHtwMin', 2),
+    htwRows: pgVal('pgHtwRows', 14),
+    htwAmp: pgVal('pgHtwAmp', 12),
+    htwFreq: pgVal('pgHtwFreq', 3),
+    triSize: pgVal('pgTriSize', 60),
+    triGap: pgVal('pgTriGap', 10),
+    dgSize: pgVal('pgDgSize', 60),
+    dgGap: pgVal('pgDgGap', 10),
+    dgRatio: pgVal('pgDgRatio', 1),
+    plgSize: pgVal('pgPlgSize', 60),
+    plgGap: pgVal('pgPlgGap', 15),
+    plgThick: pgVal('pgPlgThick', 0.4),
+    cpMin: pgVal('pgCpMin', 60),
+    cpMax: pgVal('pgCpMax', 28),
+    cpSeed: Math.max(0, Math.floor(pgVal('pgCpSeed', 1))),
+    arcR: pgVal('pgArcR', 90),
+    arcNest: pgVal('pgArcNest', 3),
+    arcGap: pgVal('pgArcGap', 20),
+    scR: pgVal('pgScR', 50),
+    scRow: pgVal('pgScRow', 70),
+    bwSize: pgVal('pgBwSize', 100),
+    bwGap: pgVal('pgBwGap', 6),
+    hbWidth: pgVal('pgHbWidth', 30),
+    hbAmp: pgVal('pgHbAmp', 60),
+    dsWidth: pgVal('pgDsWidth', 40),
+    dsGap: pgVal('pgDsGap', 40),
+    dsAngle: pgVal('pgDsAngle', 45),
+    vbWidth: pgVal('pgVbWidth', 40),
+    vbGap: pgVal('pgVbGap', 40),
+    csCount: pgVal('pgCsCount', 12),
+    csGap: pgVal('pgCsGap', 40),
+    gwLines: pgVal('pgGwLines', 10),
+    gwAmp: pgVal('pgGwAmp', 20),
+    gwFreq: pgVal('pgGwFreq', 2),
+    mzCells: pgVal('pgMzCells', 10),
+    mzSeed: Math.max(0, Math.floor(pgVal('pgMzSeed', 1))),
+    brW: pgVal('pgBrW', 100),
+    brH: pgVal('pgBrH', 50),
+    brGap: pgVal('pgBrGap', 6),
+    pdCount: pgVal('pgPdCount', 120),
+    pdMax: pgVal('pgPdMax', 18),
+    pdSeed: Math.max(0, Math.floor(pgVal('pgPdSeed', 1))),
+    sfCount: pgVal('pgSfCount', 80),
+    sfMax: pgVal('pgSfMax', 16),
+    sfSeed: Math.max(0, Math.floor(pgVal('pgSfSeed', 1))),
+    rlCount: pgVal('pgRlCount', 36),
+    rlInner: pgVal('pgRlInner', 60),
+    oaCount: pgVal('pgOaCount', 14),
+    oaExp: pgVal('pgOaExp', 1.5),
+    wiStep: pgVal('pgWiStep', 30),
+    wiDist: pgVal('pgWiDist', 300),
+    prCount: pgVal('pgPrCount', 12),
+    prLen: pgVal('pgPrLen', 380),
+    prWid: pgVal('pgPrWid', 90),
+    foR: pgVal('pgFoR', 80),
+    foFactor: pgVal('pgFoFactor', 1),
+    isSize: pgVal('pgIsSize', 80),
+    isGap: pgVal('pgIsGap', 1),
+    gkSize: pgVal('pgGkSize', 100),
+    gkPad: pgVal('pgGkPad', 10),
+    qfSize: pgVal('pgQfSize', 80),
+    qfGap: pgVal('pgQfGap', 20),
+    cbRows: pgVal('pgCbRows', 8),
+    cbAmp: pgVal('pgCbAmp', 30),
+    cbWaves: pgVal('pgCbWaves', 6),
+    sqCount: pgVal('pgSqCount', 40),
+    sqLen: pgVal('pgSqLen', 120),
+    sqSeed: Math.max(0, Math.floor(pgVal('pgSqSeed', 1))),
     flLines: pgVal('pgFlLines', 30),
     flFlow: pgVal('pgFlFlow', 50),
     flSeed: Math.max(0, Math.floor(pgVal('pgFlSeed', 1))),
@@ -3431,9 +4597,8 @@ function pgReadParams() {
     bg: $('pgBg').value,
   };
 }
-function pgBuildSvg(p, size) {
-  const S = size || 1000;
-  let inner = '<rect width="1000" height="1000" fill="' + p.bg + '"/>';
+function pgPatternInner(p) {
+  let inner = '';
   if (p.pattern === 'guilloche') {
     inner += pgGuillochePaths(p).map((d) => '<path d="' + d + '" fill="none" stroke="' + p.color + '" stroke-width="' + (p.thickness || 2) + '"/>').join('');
   } else if (p.pattern === 'spirograph') {
@@ -3444,14 +4609,32 @@ function pgBuildSvg(p, size) {
     const b = PG_NEW_BUILDERS[p.pattern];
     if (b) inner += b(p);
   }
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + S + '" height="' + S + '" viewBox="0 0 1000 1000">' + inner + '</svg>';
+  return inner;
+}
+function pgBuildSvg(p, size) {
+  const S = size || 1000;
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + S + '" height="' + S + '" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="' + p.bg + '"/>' + pgPatternInner(p) + '</svg>';
+}
+function pgBuildSvg2x2(p) {
+  const inner = pgPatternInner(p);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 2000 2000"><rect width="2000" height="2000" fill="' + p.bg + '"/>' +
+    '<g>' + inner + '</g>' +
+    '<g transform="translate(1000,0)">' + inner + '</g>' +
+    '<g transform="translate(0,1000)">' + inner + '</g>' +
+    '<g transform="translate(1000,1000)">' + inner + '</g></svg>';
 }
 function renderPattern() {
   const p = pgReadParams();
   document.querySelectorAll('#panel-pattern [id^="pgGroup-"]').forEach((g) => { g.hidden = g.id !== 'pgGroup-' + p.pattern; });
   const tw = $('pgThicknessWrap');
   if (tw) tw.style.display = PG_STROKE_PATTERNS.indexOf(p.pattern) === -1 ? 'none' : '';
-  $('pgPreview').innerHTML = pgBuildSvg(p, 1000);
+  const tl = $('pgTileLabel');
+  if (tl) {
+    tl.textContent = PG_ORNAMENT.indexOf(p.pattern) !== -1
+      ? 'Ornamen: motif tengah, bukan pola berulang.'
+      : 'Pola bisa diulang: seamless, sambungan tidak terlihat saat di-tile. Aktifkan Pratinjau 2x2 untuk memeriksa sambungan.';
+  }
+  $('pgPreview').innerHTML = pgTile2x2 ? pgBuildSvg2x2(p) : pgBuildSvg(p, 1000);
 }
 function pgFileBase() {
   return PG_FILE_NAMES[pgReadParams().pattern] || 'pattern';
@@ -3625,10 +4808,27 @@ function init() {
    'pgWaveLines', 'pgWaveAmp', 'pgWaveFreq', 'pgWrRings', 'pgWAmp', 'pgWLobes',
    'pgHtMax', 'pgHtMin', 'pgHtAngle', 'pgStipCount', 'pgStipSize',
    'pgHatchAngle', 'pgHatchGap', 'pgPenSize', 'pgPenIter',
-   'pgTreeDepth', 'pgTreeAngle', 'pgTreeShrink', 'pgFlLines', 'pgFlFlow',
+   'pgFlLines', 'pgFlFlow',
    'pgSbRays', 'pgSbLen', 'pgSbInner', 'pgCcCount', 'pgCcGap',
    'pgCkCols', 'pgCkRows', 'pgZzRows', 'pgZzAmp', 'pgZzWaves',
-   'pgSpTurns', 'pgSpGap', 'pgCtRings', 'pgCtRough'].forEach((id) => {
+   'pgSpTurns', 'pgSpGap', 'pgCtRings', 'pgCtRough',
+   'pgHtlMax', 'pgHtlMin', 'pgHtlLines', 'pgHtlAngle',
+   'pgHtdMax', 'pgHtdMin', 'pgHtdSpacing', 'pgHtdAngle',
+   'pgHtcMax', 'pgHtcMin', 'pgHtcSpacing', 'pgHtcAngle',
+   'pgHtrMax', 'pgHtrMin', 'pgHtrSpacing', 'pgHtrAngle',
+   'pgHtwMax', 'pgHtwMin', 'pgHtwRows', 'pgHtwAmp', 'pgHtwFreq',
+   'pgTriSize', 'pgTriGap', 'pgDgSize', 'pgDgGap', 'pgDgRatio',
+   'pgPlgSize', 'pgPlgGap', 'pgPlgThick', 'pgCpMin', 'pgCpMax',
+   'pgArcR', 'pgArcNest', 'pgArcGap', 'pgScR', 'pgScRow',
+   'pgBwSize', 'pgBwGap', 'pgHbWidth', 'pgHbAmp',
+   'pgDsWidth', 'pgDsGap', 'pgDsAngle', 'pgVbWidth', 'pgVbGap',
+   'pgCsCount', 'pgCsGap', 'pgGwLines', 'pgGwAmp', 'pgGwFreq',
+   'pgMzCells', 'pgBrW', 'pgBrH', 'pgBrGap', 'pgPdCount', 'pgPdMax',
+   'pgSfCount', 'pgSfMax', 'pgRlCount', 'pgRlInner', 'pgOaCount', 'pgOaExp',
+   'pgWiStep', 'pgWiDist', 'pgPrCount', 'pgPrLen', 'pgPrWid',
+   'pgFoR', 'pgFoFactor', 'pgIsSize', 'pgIsGap', 'pgGkSize', 'pgGkPad',
+   'pgQfSize', 'pgQfGap', 'pgCbRows', 'pgCbAmp', 'pgCbWaves',
+   'pgSqCount', 'pgSqLen'].forEach((id) => {
     $(id).addEventListener('input', () => {
       const val = $(id + 'Val');
       if (val) val.textContent = $(id).value;
@@ -3655,6 +4855,13 @@ function init() {
   $('pgColor').addEventListener('input', renderPattern);
   $('pgBg').addEventListener('input', renderPattern);
   $('pgPaletteRandom').addEventListener('click', pgRandomPalette);
+  $('pgTile2x2').addEventListener('click', () => {
+    pgTile2x2 = !pgTile2x2;
+    const b = $('pgTile2x2');
+    b.setAttribute('aria-pressed', pgTile2x2 ? 'true' : 'false');
+    b.classList.toggle('active', pgTile2x2);
+    renderPattern();
+  });
   $('pgDownloadSvg').addEventListener('click', downloadPatternSvg);
   $('pgDownloadJpg').addEventListener('click', downloadPatternJpg);
   $('pgDownloadEps').addEventListener('click', downloadPatternEps);
